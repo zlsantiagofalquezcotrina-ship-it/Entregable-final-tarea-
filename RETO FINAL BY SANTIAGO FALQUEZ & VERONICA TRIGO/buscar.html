@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buscar - BLACK NOISE</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .search-container {
+      padding: 80px 40px 40px;
+      background: #f5f5f5;
+      min-height: 100vh;
+    }
+
+    .search-box {
+      max-width: 600px;
+      margin: 0 auto 40px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 15px;
+      font-size: 16px;
+      border: 2px solid #333;
+      border-radius: 5px;
+      box-sizing: border-box;
+    }
+
+    .search-box input:focus {
+      outline: none;
+      border-color: #2a8f60;
+      box-shadow: 0 0 10px rgba(42, 143, 96, 0.2);
+    }
+
+    .search-stats {
+      text-align: center;
+      margin-bottom: 30px;
+      color: #555;
+    }
+
+    .search-results {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 25px;
+      padding: 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .search-empty {
+      grid-column: 1/-1;
+      text-align: center;
+      padding: 60px 20px;
+      color: #999;
+    }
+
+    .search-empty h2 {
+      font-size: 24px;
+      margin-bottom: 10px;
+    }
+
+    /* Notificación */
+    .notificacion {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #2a8f60;
+      color: white;
+      padding: 15px 25px;
+      border-radius: 5px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      z-index: 1000;
+    }
+
+    @media(max-width: 1024px) {
+      .search-results {
+        grid-template-columns: repeat(2, 1fr);
+        gap:15px;
+        padding:15px;
+      }
+      
+      .search-container {
+        padding: 80px 20px 40px;
+      }
+    }
+
+    @media(max-width: 768px) {
+      .search-results {
+        grid-template-columns: 1fr;
+        gap:12px;
+        padding:10px;
+      }
+
+      .search-container {
+        padding: 80px 15px 30px;
+      }
+      
+      .search-box input {
+        padding:12px;
+        font-size:14px;
+      }
+    }
+
+    @media(max-width: 500px) {
+      .search-results {
+        grid-template-columns: 1fr;
+        gap:10px;
+        padding:8px;
+      }
+      
+      .search-container {
+        padding: 70px 10px 20px;
+      }
+      
+      .search-box input {
+        padding:10px;
+        font-size:12px;
+      }
+      
+      .notificacion {
+        bottom:10px;
+        right:10px;
+        padding:12px 20px;
+        font-size:12px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+  <div class="nav-links">
+    <a href="hombre.html">HOMBRE</a>
+    <a href="mujer.html">MUJER</a>
+    <a href="accesiorio.html">ACCESORIOS</a>
+    <a href="tiendas.html">TIENDAS</a>
+    <a href="shop.html" class="sale">SALE</a>
+  </div>
+
+  <div class="logo">
+    <a href="index.html">BLACK NOISE®</a>
+  </div>
+
+  <div class="icons">
+    <a href="login.html">👤</a>
+    <a href="buscar.html">🔍</a>
+    <a href="carrito.html">🛒</a>
+  </div>
+</header>
+
+<!-- BÚSQUEDA -->
+<section class="search-container">
+  
+  <div class="search-box">
+    <input 
+      type="text" 
+      id="searchInput" 
+      placeholder="Busca productos, categorías, estilos... 🔍"
+      autofocus
+    >
+  </div>
+
+  <div class="search-stats">
+    <span id="resultsCount">Escribe para buscar...</span>
+  </div>
+
+  <div class="search-results" id="searchResults"></div>
+
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div>
+    <h4>SOBRE LA MARCA</h4>
+    <p>Sobre nosotros</p>
+    <p>Cultura</p>
+    <p>Trabaja aquí</p>
+  </div>
+
+  <div>
+    <h4>AYUDA</h4>
+    <p>Cambios y devoluciones</p>
+    <p>Términos y condiciones</p>
+    <p>Envíos</p>
+  </div>
+
+  <div>
+    <h4>CONTACTO</h4>
+    <p>Barranquilla, Colombia</p>
+    <p>WhatsApp: 300 507 10 00</p>
+    <p>info@BlackNoise.net</p>
+  </div>
+</footer>
+
+<script src="productos.js"></script>
+<script>
+const searchInput = document.getElementById('searchInput');
+const searchResults = document.getElementById('searchResults');
+const resultsCount = document.getElementById('resultsCount');
+
+// Evento de búsqueda en tiempo real
+searchInput.addEventListener('input', realizarBusqueda);
+
+function realizarBusqueda() {
+  const termino = searchInput.value;
+  const resultados = buscarProductos(termino);
+
+  if (termino.trim() === '') {
+    searchResults.innerHTML = '';
+    resultsCount.textContent = 'Escribe para buscar...';
+    return;
+  }
+
+  if (resultados.length === 0) {
+    searchResults.innerHTML = `
+      <div class="search-empty">
+        <h2>No encontramos productos</h2>
+        <p>Intenta con otros términos de búsqueda</p>
+      </div>
+    `;
+    resultsCount.textContent = 'Sin resultados';
+    return;
+  }
+
+  resultsCount.textContent = `${resultados.length} producto${resultados.length !== 1 ? 's' : ''} encontrado${resultados.length !== 1 ? 's' : ''}`;
+
+  searchResults.innerHTML = resultados.map(producto => `
+    <div class="product">
+      <div class="product-img-container">
+        <img src="${producto.imagenFront}" class="front" alt="${producto.nombre}">
+        <img src="${producto.imagenBack}" class="back" alt="${producto.nombre}">
+      </div>
+      <div class="discount">${producto.descuento > 0 ? '-' + producto.descuento + '%' : 'NUEVO'}</div>
+      <h4>${producto.nombre}</h4>
+      <p class="precio">
+        <span style="text-decoration: line-through; color: #999; margin-right: 5px;">$${producto.precio.toLocaleString()}</span>
+        <span style="color: #2a8f60; font-weight: bold;">$${producto.precioSale.toLocaleString()}</span>
+      </p>
+      <button onclick="window.location.href='producto.html?id=${producto.id}'" style="
+        width: 100%;
+        padding: 10px;
+        background: #2a8f60;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        margin-top: 10px;
+        font-weight: bold;
+        transition: 0.3s;
+      " onmouseover="this.style.background='#1f6845'" onmouseout="this.style.background='#2a8f60'">
+        Ver Detalles
+      </button>
+    </div>
+  `).join('');
+}
+</script>
+
+</body>
+</html>

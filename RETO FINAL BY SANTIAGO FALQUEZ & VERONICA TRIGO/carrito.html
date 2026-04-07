@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carrito de Compra - BLACK NOISE</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .cart-container {
+      padding: 80px 40px 40px;
+      background: #f5f5f5;
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 30px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .cart-items {
+      background: white;
+      padding: 30px;
+      border-radius: 5px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .cart-items h2 {
+      margin-bottom: 20px;
+      border-bottom: 2px solid #ddd;
+      padding-bottom: 15px;
+    }
+
+    .cart-empty {
+      text-align: center;
+      padding: 60px 20px;
+      color: #999;
+    }
+
+    .cart-empty h3 {
+      font-size: 24px;
+      margin-bottom: 10px;
+    }
+
+    .cart-empty a {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 10px 20px;
+      background: black;
+      color: white;
+      text-decoration: none;
+      border-radius: 5px;
+      transition: 0.3s;
+    }
+
+    .cart-empty a:hover {
+      background: #333;
+    }
+
+    .cart-item {
+      display: grid;
+      grid-template-columns: 100px 1fr auto;
+      gap: 20px;
+      align-items: center;
+      padding: 20px;
+      border: 1px solid #eee;
+      border-radius: 5px;
+      margin-bottom: 15px;
+      background: #fafafa;
+    }
+
+    .cart-item-img {
+      width: 100px;
+      height: 100px;
+      object-fit: cover;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+
+    .cart-item-img:hover {
+      transform: scale(1.05);
+    }
+
+    .cart-item-info h4 {
+      margin: 0 0 8px 0;
+      font-size: 16px;
+    }
+
+    .cart-item-info p {
+      color: #666;
+      font-size: 13px;
+      margin: 0 0 5px 0;
+    }
+
+    .cart-item-controls {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .cart-item-controls button {
+      padding: 5px 10px;
+      border: 1px solid #ddd;
+      background: white;
+      cursor: pointer;
+      border-radius: 3px;
+      transition: 0.3s;
+    }
+
+    .cart-item-controls button:hover {
+      background: #f0f0f0;
+    }
+
+    .quantity-input {
+      width: 50px;
+      padding: 5px;
+      text-align: center;
+      border: 1px solid #ddd;
+      border-radius: 3px;
+    }
+
+    .cart-item-price {
+      text-align: right;
+    }
+
+    .cart-item-price p {
+      font-size: 14px;
+      color: #2a8f60;
+      font-weight: bold;
+      margin: 0;
+    }
+
+    .remove-btn {
+      background: #ff4444;
+      color: white;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 3px;
+      cursor: pointer;
+      font-size: 12px;
+      transition: 0.3s;
+    }
+
+    .remove-btn:hover {
+      background: #cc0000;
+    }
+
+    /* RESUMEN */
+    .cart-summary {
+      background: white;
+      padding: 30px;
+      border-radius: 5px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      height: fit-content;
+      position: sticky;
+      top: 100px;
+    }
+
+    .cart-summary h3 {
+      margin-bottom: 20px;
+      border-bottom: 2px solid #ddd;
+      padding-bottom: 15px;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      font-size: 14px;
+    }
+
+    .summary-row.total {
+      border-top: 2px solid #2a8f60;
+      padding-top: 12px;
+      margin-top: 12px;
+      font-weight: bold;
+      font-size: 18px;
+      color: #2a8f60;
+    }
+
+    .checkout-options {
+      margin-top: 25px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .checkout-btn {
+      padding: 15px;
+      font-size: 16px;
+      font-weight: bold;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn-buy {
+      background: #2a8f60;
+      color: white;
+    }
+
+    .btn-buy:hover {
+      background: #1f6845;
+    }
+
+    .btn-continue {
+      background: #333;
+      color: white;
+    }
+
+    .btn-continue:hover {
+      background: #555;
+    }
+
+    .btn-paypal {
+      background: #0070ba;
+      color: white;
+    }
+
+    .btn-paypal:hover {
+      background: #004c97;
+    }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.5);
+      animation: fadeIn 0.3s;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-content {
+      background-color: white;
+      margin: 10% auto;
+      padding: 30px;
+      border-radius: 5px;
+      max-width: 500px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+      animation: slideIn 0.3s;
+    }
+
+    @keyframes slideIn {
+      from { transform: translateY(-50px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .modal-content h2 {
+      margin-top: 0;
+      color: #333;
+    }
+
+    .modal-content p {
+      color: #666;
+      margin: 15px 0;
+    }
+
+    .modal-content input, .modal-content select {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 1px solid #ddd;
+      border-radius: 3px;
+      box-sizing: border-box;
+    }
+
+    .modal-buttons {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .modal-buttons button {
+      flex: 1;
+      padding: 12px;
+      border: none;
+      border-radius: 3px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .modal-confirm {
+      background: #2a8f60;
+      color: white;
+    }
+
+    .modal-confirm:hover {
+      background: #1f6845;
+    }
+
+    .modal-cancel {
+      background: #ddd;
+      color: #333;
+    }
+
+    .modal-cancel:hover {
+      background: #bbb;
+    }
+
+    .success-message {
+      background: #d4edda;
+      color: #155724;
+      padding: 15px;
+      border-radius: 5px;
+      margin-bottom: 20px;
+      border: 1px solid #c3e6cb;
+    }
+
+    @media(max-width: 1024px) {
+      .cart-container {
+        grid-template-columns: 1fr;
+        padding: 80px 20px 40px;
+        gap:20px;
+      }
+
+      .cart-summary {
+        position: static;
+      }
+      
+      .cart-item {
+        grid-template-columns: 80px 1fr auto;
+        gap:15px;
+      }
+      
+      .cart-item-img {
+        width:80px;
+        height:80px;
+      }
+    }
+
+    @media(max-width: 768px) {
+      .cart-container {
+        grid-template-columns: 1fr;
+        padding: 80px 15px 30px;
+        gap:15px;
+      }
+
+      .cart-summary {
+        position: static;
+      }
+      
+      .cart-item {
+        grid-template-columns: 70px 1fr;
+        gap:12px;
+        padding:15px;
+      }
+      
+      .cart-item-img {
+        width:70px;
+        height:70px;
+      }
+      
+      .cart-item-controls {
+        grid-column:1/-1;
+        margin-top:10px;
+      }
+      
+      .cart-item-price {
+        grid-column:1/-1;
+        margin-top:10px;
+      }
+      
+      .cart-items {
+        padding:20px;
+      }
+    }
+
+    @media(max-width: 500px) {
+      .cart-container {
+        grid-template-columns: 1fr;
+        padding: 70px 10px 20px;
+        gap:10px;
+      }
+
+      .cart-summary {
+        position: static;
+      }
+      
+      .cart-items {
+        padding:15px;
+      }
+      
+      .cart-items h2 {
+        font-size:16px;
+        margin-bottom:15px;
+      }
+      
+      .cart-item {
+        grid-template-columns: 60px 1fr;
+        gap:10px;
+        padding:12px;
+        margin-bottom:10px;
+      }
+      
+      .cart-item-img {
+        width:60px;
+        height:60px;
+      }
+      
+      .cart-item-info h4 {
+        font-size:13px;
+      }
+      
+      .cart-item-info p {
+        font-size:11px;
+      }
+      
+      .cart-item-controls {
+        grid-column:1/-1;
+        margin-top:8px;
+        gap:5px;
+      }
+      
+      .cart-item-controls button {
+        padding:4px 8px;
+        font-size:11px;
+      }
+      
+      .quantity-input {
+        width:40px;
+        padding:4px;
+        font-size:11px;
+      }
+      
+      .remove-btn {
+        padding:4px 8px;
+        font-size:10px;
+      }
+      
+      .cart-item-price {
+        grid-column:1/-1;
+        margin-top:8px;
+      }
+      
+      .cart-item-price p {
+        font-size:12px;
+      }
+      
+      .cart-summary {
+        padding:20px;
+      }
+      
+      .checkout-btn {
+        padding:12px;
+        font-size:13px;
+      }
+      
+      .modal-content {
+        width:90%;
+        margin:20% auto;
+        padding:20px;
+      }
+      
+      .modal-form input,
+      .modal-form select {
+        font-size:12px !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+  <div class="nav-links">
+    <a href="hombre.html">HOMBRE</a>
+    <a href="mujer.html">MUJER</a>
+    <a href="accesiorio.html">ACCESORIOS</a>
+    <a href="tiendas.html">TIENDAS</a>
+    <a href="shop.html" class="sale">SALE</a>
+  </div>
+
+  <div class="logo">
+    <a href="index.html">BLACK NOISE®</a>
+  </div>
+
+  <div class="icons">
+    <a href="login.html">👤</a>
+    <a href="buscar.html">🔍</a>
+    <a href="carrito.html">🛒</a>
+  </div>
+</header>
+
+<!-- CARRITO -->
+<div class="cart-container">
+  
+  <!-- ITEMS -->
+  <div class="cart-items">
+    <h2>🛒 Tu Carrito</h2>
+    <div id="cartItemsContainer"></div>
+  </div>
+
+  <!-- RESUMEN -->
+  <div class="cart-summary">
+    <h3>Resumen de Compra</h3>
+    <div class="summary-row">
+      <span>Subtotal:</span>
+      <span id="subtotal">$0</span>
+    </div>
+    <div class="summary-row">
+      <span>Envío:</span>
+      <span id="shipping">$0 (Gratis)</span>
+    </div>
+    <div class="summary-row">
+      <span>Descuento:</span>
+      <span id="discount">$0</span>
+    </div>
+    <div class="summary-row total">
+      <span>Total:</span>
+      <span id="total">$0</span>
+    </div>
+
+    <div class="checkout-options">
+      <button class="checkout-btn btn-buy" onclick="abrirModalCompra()">
+        🛍️ Comprar Ahora
+      </button>
+      <button class="checkout-btn btn-paypal" onclick="abrirModalPayPal()">
+        🏦 Pagar con PayPal
+      </button>
+      <button class="checkout-btn btn-continue" onclick="continuarComprando()">
+        ← Seguir Comprando
+      </button>
+    </div>
+  </div>
+
+</div>
+
+<!-- MODAL COMPRA -->
+<div id="modalCompra" class="modal">
+  <div class="modal-content">
+    <h2>💳 Información de Compra</h2>
+    <p>Por favor completa tus datos para realizar la compra:</p>
+    
+    <input type="text" id="nombre" placeholder="Nombre completo" required>
+    <input type="email" id="email" placeholder="Email" required>
+    <input type="tel" id="telefono" placeholder="Teléfono" required>
+    <input type="text" id="ciudad" placeholder="Ciudad" required>
+    <input type="text" id="direccion" placeholder="Dirección de entrega" required>
+    
+    <label>
+      <input type="radio" name="metodoPago" value="tarjeta" checked>
+      💳 Tarjeta de Crédito
+    </label>
+    <label>
+      <input type="radio" name="metodoPago" value="transferencia">
+      🏦 Transferencia Bancaria
+    </label>
+    <label>
+      <input type="radio" name="metodoPago" value="efectivo">
+      💵 Contra Entrega
+    </label>
+
+    <div class="modal-buttons">
+      <button class="modal-confirm" onclick="procesarCompra()">✓ Finalizar Compra</button>
+      <button class="modal-cancel" onclick="cerrarModalCompra()">✕ Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL PAYPAL -->
+<div id="modalPayPal" class="modal">
+  <div class="modal-content">
+    <h2>🏦 Pago con PayPal</h2>
+    <p>Serás redirigido a PayPal para completar el pago:</p>
+    <p style="background: #f0f7ff; padding: 15px; border-radius: 5px; border-left: 4px solid #0070ba;">
+      Total a pagar: <strong id="totalPayPal">$0</strong>
+    </p>
+    <p style="color: #666; font-size: 13px;">
+      Al hacer clic en "Pagar con PayPal", serás redirigido al sitio seguro de PayPal para completar tu transacción.
+    </p>
+    <div class="modal-buttons">
+      <button class="modal-confirm" style="background: #0070ba;" onclick="procesarPayPal()">✓ Ir a PayPal</button>
+      <button class="modal-cancel" onclick="cerrarModalPayPal()">✕ Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div>
+    <h4>SOBRE LA MARCA</h4>
+    <p>Sobre nosotros</p>
+    <p>Cultura</p>
+    <p>Trabaja aquí</p>
+  </div>
+
+  <div>
+    <h4>AYUDA</h4>
+    <p>Cambios y devoluciones</p>
+    <p>Términos y condiciones</p>
+    <p>Envíos</p>
+  </div>
+
+  <div>
+    <h4>CONTACTO</h4>
+    <p>Barranquilla, Colombia</p>
+    <p>WhatsApp: 300 507 10 00</p>
+    <p>info@BlackNoise.net</p>
+  </div>
+</footer>
+
+<script src="productos.js"></script>
+<script>
+const cartItemsContainer = document.getElementById('cartItemsContainer');
+const modalCompra = document.getElementById('modalCompra');
+const modalPayPal = document.getElementById('modalPayPal');
+
+// Cargar carrito
+function cargarCarrito() {
+  const carrito = obtenerCarrito();
+
+  if (carrito.length === 0) {
+    cartItemsContainer.innerHTML = `
+      <div class="cart-empty">
+        <h3>Tu carrito está vacío 😢</h3>
+        <p>No tienes productos agregados aún</p>
+        <a href="buscar.html">Explorar Productos</a>
+      </div>
+    `;
+    document.querySelector('.cart-summary').style.display = 'none';
+    return;
+  }
+
+  document.querySelector('.cart-summary').style.display = 'block';
+
+  cartItemsContainer.innerHTML = carrito.map(item => `
+    <div class="cart-item">
+      <img src="${item.imagenFront}" class="cart-item-img" alt="${item.nombre}" onclick="verProductoDesdeCarrito(${item.id})">
+      
+      <div class="cart-item-info">
+        <h4 onclick="verProductoDesdeCarrito(${item.id})" style="cursor: pointer; color: #2a8f60;">${item.nombre}</h4>
+        <p>Categoría: ${item.categoria}</p>
+        <p style="color: #2a8f60; font-weight: bold;">$${item.precioSale.toLocaleString()}</p>
+      </div>
+
+      <div class="cart-item-controls">
+        <button onclick="actualizarCantidadCarrito(${item.id}, ${item.cantidad - 1})">−</button>
+        <input type="number" class="quantity-input" value="${item.cantidad}" min="1" onchange="actualizarCantidadCarrito(${item.id}, parseInt(this.value))">
+        <button onclick="actualizarCantidadCarrito(${item.id}, ${item.cantidad + 1})">+</button>
+      </div>
+
+      <div class="cart-item-price">
+        <p>$${(item.precioSale * item.cantidad).toLocaleString()}</p>
+        <button class="remove-btn" onclick="eliminarDelCarrito(${item.id}); cargarCarrito(); actualizarResumen();">🗑️ Eliminar</button>
+      </div>
+    </div>
+  `).join('');
+
+  // Actualizar listeners
+  actualizarResumen();
+}
+
+function actualizarCantidadCarrito(id, cantidad) {
+  if (cantidad < 1) {
+    eliminarDelCarrito(id);
+  } else {
+    actualizarCantidad(id, cantidad);
+  }
+  cargarCarrito();
+  actualizarResumen();
+}
+
+function verProductoDesdeCarrito(id) {
+  window.location.href = `producto.html?id=${id}`;
+}
+
+function actualizarResumen() {
+  const carrito = obtenerCarrito();
+  const total = calcularTotal();
+  const subtotal = total;
+  const envio = total > 100000 ? 0 : 15000;
+  const descuentoAplicado = 0;
+  const totalFinal = total + envio - descuentoAplicado;
+
+  document.getElementById('subtotal').textContent = `$${subtotal.toLocaleString()}`;
+  document.getElementById('shipping').textContent = envio === 0 ? '$0 (Gratis)' : `$${envio.toLocaleString()}`;
+  document.getElementById('discount').textContent = `$${descuentoAplicado.toLocaleString()}`;
+  document.getElementById('total').textContent = `$${totalFinal.toLocaleString()}`;
+  document.getElementById('totalPayPal').textContent = `$${totalFinal.toLocaleString()}`;
+}
+
+// Modal Compra
+function abrirModalCompra() {
+  if (obtenerCarrito().length === 0) {
+    alert('Tu carrito está vacío');
+    return;
+  }
+  modalCompra.style.display = 'block';
+}
+
+function cerrarModalCompra() {
+  modalCompra.style.display = 'none';
+}
+
+function procesarCompra() {
+  const nombre = document.getElementById('nombre').value;
+  const email = document.getElementById('email').value;
+  const telefono = document.getElementById('telefono').value;
+  const ciudad = document.getElementById('ciudad').value;
+  const direccion = document.getElementById('direccion').value;
+  const metodoPago = document.querySelector('input[name="metodoPago"]:checked').value;
+  const total = calcularTotal();
+
+  if (!nombre || !email || !telefono || !ciudad || !direccion) {
+    alert('Por favor completa todos los campos');
+    return;
+  }
+
+  const pedido = {
+    id: Math.random().toString(36).substr(2, 9).toUpperCase(),
+    fecha: new Date().toLocaleDateString(),
+    cliente: { nombre, email, telefono, ciudad, direccion },
+    metodoPago,
+    items: obtenerCarrito(),
+    total
+  };
+
+  localStorage.setItem('ultimoPedido', JSON.stringify(pedido));
+  localStorage.removeItem('carrito');
+
+  alert(`✅ ¡Compra realizada con éxito!\n\nNúmero de pedido: ${pedido.id}\n\nTe contactaremos a ${email} pronto.`);
+
+  cerrarModalCompra();
+  cargarCarrito();
+}
+
+// Modal PayPal
+function abrirModalPayPal() {
+  if (obtenerCarrito().length === 0) {
+    alert('Tu carrito está vacío');
+    return;
+  }
+  modalPayPal.style.display = 'block';
+}
+
+function cerrarModalPayPal() {
+  modalPayPal.style.display = 'none';
+}
+
+function procesarPayPal() {
+  const total = calcularTotal();
+  const pedido = {
+    id: Math.random().toString(36).substr(2, 9).toUpperCase(),
+    items: obtenerCarrito(),
+    total
+  };
+
+  localStorage.setItem('ultimoPedido', JSON.stringify(pedido));
+  localStorage.removeItem('carrito');
+
+  alert(`✅ Redirigiendo a PayPal...\n\nTotal a pagar: $${total.toLocaleString()}`);
+  cerrarModalPayPal();
+}
+
+function continuarComprando() {
+  window.location.href = 'buscar.html';
+}
+
+// Cerrar modal al hacer click fuera
+window.onclick = function(event) {
+  if (event.target === modalCompra) {
+    cerrarModalCompra();
+  }
+  if (event.target === modalPayPal) {
+    cerrarModalPayPal();
+  }
+}
+
+// Cargar al iniciar
+cargarCarrito();
+</script>
+
+</body>
+</html>

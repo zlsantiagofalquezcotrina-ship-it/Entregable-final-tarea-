@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detalles del Producto - BLACK NOISE</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .product-detail-container {
+      padding: 80px 40px 40px;
+      background: #f5f5f5;
+      min-height: 100vh;
+    }
+
+    .product-detail-wrapper {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 5px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      padding: 40px;
+    }
+
+    /* GALERÍA DE IMÁGENES */
+    .product-gallery {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .product-main-image {
+      width: 100%;
+      height: 400px;
+      object-fit: cover;
+      border-radius: 5px;
+      border: 2px solid #eee;
+    }
+
+    .product-thumbnails {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .product-thumbnail {
+      width: 100%;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 3px;
+      border: 2px solid #ddd;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .product-thumbnail:hover,
+    .product-thumbnail.active {
+      border-color: #2a8f60;
+      transform: scale(1.02);
+    }
+
+    /* INFORMACIÓN DEL PRODUCTO */
+    .product-info {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .product-header {
+      margin-bottom: 20px;
+    }
+
+    .product-category {
+      color: #666;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+
+    .product-title {
+      font-size: 32px;
+      margin: 0 0 15px 0;
+      color: #333;
+      line-height: 1.3;
+    }
+
+    .product-rating {
+      color: #ffc107;
+      margin-bottom: 15px;
+    }
+
+    /* PRECIO */
+    .product-pricing {
+      margin: 25px 0;
+      padding: 20px;
+      background: #f9f9f9;
+      border-radius: 5px;
+      border-left: 4px solid #2a8f60;
+    }
+
+    .price-original {
+      text-decoration: line-through;
+      color: #999;
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+
+    .price-current {
+      font-size: 36px;
+      font-weight: bold;
+      color: #2a8f60;
+      margin-bottom: 8px;
+    }
+
+    .price-discount {
+      background: #ff4444;
+      color: white;
+      display: inline-block;
+      padding: 5px 10px;
+      border-radius: 3px;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    /* DESCRIPCIÓN */
+    .product-description {
+      margin: 25px 0;
+      padding: 20px;
+      background: #f0f8f5;
+      border-radius: 5px;
+      color: #555;
+      line-height: 1.6;
+    }
+
+    .product-specs {
+      margin: 25px 0;
+    }
+
+    .spec-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px solid #eee;
+      font-size: 14px;
+    }
+
+    .spec-row strong {
+      color: #333;
+    }
+
+    /* SELECTOR DE CANTIDAD */
+    .quantity-selector {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin: 25px 0;
+    }
+
+    .quantity-selector label {
+      font-weight: bold;
+      color: #333;
+    }
+
+    .quantity-controls {
+      display: flex;
+      align-items: center;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      overflow: hidden;
+    }
+
+    .quantity-controls button {
+      background: #f0f0f0;
+      border: none;
+      width: 40px;
+      height: 40px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+
+    .quantity-controls button:hover {
+      background: #e0e0e0;
+    }
+
+    .quantity-controls input {
+      width: 60px;
+      border: none;
+      text-align: center;
+      font-size: 16px;
+      font-weight: bold;
+    }
+
+    /* BOTONES DE ACCIÓN */
+    .product-actions {
+      display: flex;
+      gap: 15px;
+      margin-top: 30px;
+    }
+
+    .btn-add-cart {
+      flex: 1;
+      padding: 15px;
+      background: #2a8f60;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn-add-cart:hover {
+      background: #1f6845;
+    }
+
+    .btn-wishlist {
+      padding: 15px 25px;
+      background: white;
+      border: 2px solid #2a8f60;
+      color: #2a8f60;
+      border-radius: 5px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn-wishlist:hover {
+      background: #f0f8f5;
+    }
+
+    .btn-continue-shopping {
+      width: 100%;
+      padding: 12px;
+      background: #333;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 14px;
+      cursor: pointer;
+      margin-top: 15px;
+      transition: 0.3s;
+    }
+
+    .btn-continue-shopping:hover {
+      background: #555;
+    }
+
+    /* NOTIFICACIÓN */
+    .notificacion {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #2a8f60;
+      color: white;
+      padding: 15px 25px;
+      border-radius: 5px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      z-index: 1000;
+      animation: slideIn 0.3s;
+    }
+
+    @keyframes slideIn {
+      from { transform: translateX(400px); }
+      to { transform: translateX(0); }
+    }
+
+    @media(max-width: 1024px) {
+      .product-detail-wrapper {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        padding: 30px;
+      }
+
+      .product-title {
+        font-size: 26px;
+      }
+
+      .price-current {
+        font-size: 32px;
+      }
+    }
+
+    @media(max-width: 768px) {
+      .product-detail-container {
+        padding: 80px 15px 30px;
+      }
+
+      .product-detail-wrapper {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 20px;
+      }
+
+      .product-main-image {
+        height: 300px;
+      }
+
+      .product-title {
+        font-size: 20px;
+      }
+
+      .price-current {
+        font-size: 24px;
+      }
+
+      .product-actions {
+        flex-direction: column;
+      }
+
+      .btn-wishlist {
+        flex: 1;
+      }
+      
+      .quantity-controls {
+        width: 100%;
+      }
+    }
+
+    @media(max-width: 500px) {
+      .product-detail-container {
+        padding: 70px 10px 20px;
+      }
+
+      .product-detail-wrapper {
+        grid-template-columns: 1fr;
+        gap: 15px;
+        padding: 15px;
+      }
+
+      .product-main-image {
+        height: 200px;
+      }
+
+      .product-thumbnails {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+      }
+
+      .product-thumbnail {
+        height: 100px;
+      }
+
+      .product-title {
+        font-size: 16px;
+        margin-bottom: 10px;
+      }
+
+      .product-rating {
+        font-size: 12px;
+        margin-bottom: 10px;
+      }
+
+      .price-old {
+        font-size: 12px;
+      }
+
+      .price-current {
+        font-size: 18px;
+        margin-bottom: 15px;
+      }
+
+      .product-specs {
+        font-size: 12px;
+      }
+
+      .product-specs p {
+        margin: 5px 0;
+      }
+
+      .quantity-controls {
+        margin: 15px 0;
+      }
+
+      .quantity-controls input {
+        padding: 8px;
+        font-size: 12px;
+        width: 60px;
+      }
+
+      .quantity-controls button {
+        padding: 8px 10px;
+        font-size: 12px;
+      }
+
+      .product-actions {
+        flex-direction: column;
+        gap: 10px;
+        margin-bottom: 15px;
+      }
+
+      .btn-add-cart,
+      .btn-wishlist {
+        padding: 12px;
+        font-size: 12px;
+        flex: 1;
+      }
+
+      .btn-continue {
+        padding: 12px;
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+  <div class="nav-links">
+    <a href="hombre.html">HOMBRE</a>
+    <a href="mujer.html">MUJER</a>
+    <a href="accesiorio.html">ACCESORIOS</a>
+    <a href="tiendas.html">TIENDAS</a>
+    <a href="shop.html" class="sale">SALE</a>
+  </div>
+
+  <div class="logo">
+    <a href="index.html">BLACK NOISE®</a>
+  </div>
+
+  <div class="icons">
+    <a href="login.html">👤</a>
+    <a href="buscar.html">🔍</a>
+    <a href="carrito.html">🛒</a>
+  </div>
+</header>
+
+<!-- DETALLES DEL PRODUCTO -->
+<section class="product-detail-container">
+  <div class="product-detail-wrapper" id="productDetailWrapper">
+    <!-- Se cargará dinámicamente -->
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div>
+    <h4>SOBRE LA MARCA</h4>
+    <p>Sobre nosotros</p>
+    <p>Cultura</p>
+    <p>Trabaja aquí</p>
+  </div>
+
+  <div>
+    <h4>AYUDA</h4>
+    <p>Cambios y devoluciones</p>
+    <p>Términos y condiciones</p>
+    <p>Envíos</p>
+  </div>
+
+  <div>
+    <h4>CONTACTO</h4>
+    <p>Barranquilla, Colombia</p>
+    <p>WhatsApp: 300 507 10 00</p>
+    <p>info@BlackNoise.net</p>
+  </div>
+</footer>
+
+<script src="productos.js"></script>
+<script>
+const wrapper = document.getElementById('productDetailWrapper');
+let cantidadSeleccionada = 1;
+
+// Obtener ID del producto de la URL
+function obtenerIDProducto() {
+  const params = new URLSearchParams(window.location.search);
+  return parseInt(params.get('id')) || 1;
+}
+
+function cargarProducto() {
+  const productosDb = JSON.parse(localStorage.getItem('productosDB')) || [];
+  const productoId = obtenerIDProducto();
+  const producto = productosDb.find(p => p.id === productoId);
+
+  if (!producto) {
+    wrapper.innerHTML = `
+      <div style="grid-column: 1/-1; text-align: center; padding: 60px 20px;">
+        <h2>Producto no encontrado</h2>
+        <a href="buscar.html" style="color: #2a8f60; text-decoration: none;">Volver a búsqueda</a>
+      </div>
+    `;
+    return;
+  }
+
+  wrapper.innerHTML = `
+    <!-- GALERÍA -->
+    <div class="product-gallery">
+      <img id="mainImage" src="${producto.imagenFront}" alt="${producto.nombre}" class="product-main-image">
+      <div class="product-thumbnails">
+        <img src="${producto.imagenFront}" class="product-thumbnail active" alt="Front" onclick="cambiarImagen('${producto.imagenFront}', this)">
+        <img src="${producto.imagenBack}" class="product-thumbnail" alt="Back" onclick="cambiarImagen('${producto.imagenBack}', this)">
+      </div>
+    </div>
+
+    <!-- INFORMACIÓN -->
+    <div class="product-info">
+      <div>
+        <div class="product-header">
+          <div class="product-category">${producto.categoria}</div>
+          <h1 class="product-title">${producto.nombre}</h1>
+          <div class="product-rating">⭐⭐⭐⭐⭐ (45 reseñas)</div>
+        </div>
+
+        <!-- PRECIO -->
+        <div class="product-pricing">
+          <div class="price-original">$${producto.precio.toLocaleString()}</div>
+          <div class="price-current">$${producto.precioSale.toLocaleString()}</div>
+          <span class="price-discount">-${producto.descuento}% DESCUENTO</span>
+        </div>
+
+        <!-- DESCRIPCIÓN -->
+        <div class="product-description">
+          <strong>Descripción:</strong><br>
+          ${producto.descripcion}
+        </div>
+
+        <!-- ESPECIFICACIONES -->
+        <div class="product-specs">
+          <div class="spec-row">
+            <strong>Stock:</strong>
+            <span>✅ Disponible</span>
+          </div>
+          <div class="spec-row">
+            <strong>Envío:</strong>
+            <span>🚚 A nivel nacional</span>
+          </div>
+          <div class="spec-row">
+            <strong>Garantía:</strong>
+            <span>✓ 30 días</span>
+          </div>
+          <div class="spec-row">
+            <strong>Devoluciones:</strong>
+            <span>Gratis en 14 días</span>
+          </div>
+        </div>
+
+        <!-- CANTIDAD -->
+        <div class="quantity-selector">
+          <label>Cantidad:</label>
+          <div class="quantity-controls">
+            <button onclick="disminuirCantidad()">−</button>
+            <input type="number" id="cantidadInput" value="1" min="1" onchange="actualizarCantidad(this.value)">
+            <button onclick="aumentarCantidad()">+</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- BOTONES -->
+      <div>
+        <div class="product-actions">
+          <button class="btn-add-cart" onclick="agregarAlCarritoDesdeDetalle(${producto.id})">
+            🛒 Agregar al Carrito
+          </button>
+          <button class="btn-wishlist" onclick="agregarADeseos()">❤️ Deseos</button>
+        </div>
+        <button class="btn-continue-shopping" onclick="window.location.href='buscar.html'">
+          ← Seguir Comprando
+        </button>
+      </div>
+    </div>
+  `;
+}
+
+function cambiarImagen(src, elemento) {
+  document.getElementById('mainImage').src = src;
+  document.querySelectorAll('.product-thumbnail').forEach(img => img.classList.remove('active'));
+  elemento.classList.add('active');
+}
+
+function aumentarCantidad() {
+  cantidadSeleccionada++;
+  document.getElementById('cantidadInput').value = cantidadSeleccionada;
+}
+
+function disminuirCantidad() {
+  if (cantidadSeleccionada > 1) {
+    cantidadSeleccionada--;
+    document.getElementById('cantidadInput').value = cantidadSeleccionada;
+  }
+}
+
+function actualizarCantidad(valor) {
+  cantidadSeleccionada = Math.max(1, parseInt(valor) || 1);
+  document.getElementById('cantidadInput').value = cantidadSeleccionada;
+}
+
+function agregarAlCarritoDesdeDetalle(id) {
+  agregarAlCarrito(id, cantidadSeleccionada);
+  
+  const notif = document.createElement('div');
+  notif.className = 'notificacion';
+  notif.innerHTML = `✅ Agregado al carrito (${cantidadSeleccionada} unidad${cantidadSeleccionada > 1 ? 'es' : ''})`;
+  document.body.appendChild(notif);
+  
+  setTimeout(() => notif.remove(), 2000);
+}
+
+function agregarADeseos() {
+  const notif = document.createElement('div');
+  notif.className = 'notificacion';
+  notif.innerHTML = '❤️ Agregado a deseos';
+  notif.style.background = '#e91e63';
+  document.body.appendChild(notif);
+  
+  setTimeout(() => notif.remove(), 2000);
+}
+
+// Cargar al iniciar
+cargarProducto();
+</script>
+
+</body>
+</html>

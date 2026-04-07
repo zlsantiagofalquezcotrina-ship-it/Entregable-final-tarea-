@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hombre - BLACK NOISE®</title>
+<link rel="stylesheet" href="style.css">
+<style>
+body{
+  margin:0;
+  font-family: Arial, sans-serif;
+  background:#f5f5f5;
+}
+
+/* HEADER */
+header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:15px 30px;
+  background:white;
+  position:sticky;
+  top:0;
+  z-index:1000;
+  border-bottom:1px solid #ddd;
+}
+
+.left{
+  display:flex;
+  align-items:center;
+  gap:20px;
+}
+
+nav a{
+  margin-right:15px;
+  text-decoration:none;
+  color:black;
+  font-size:14px;
+}
+
+.sale{
+  color:green;
+}
+
+/* MENU */
+.menu{
+  position:relative;
+}
+
+.menu button{
+  padding:8px;
+  cursor:pointer;
+  border:none;
+  background:white;
+  font-size:18px;
+}
+
+#menu{
+  display:none;
+  position:absolute;
+  top:40px;
+  background:white;
+  padding:10px;
+  box-shadow:0 2px 5px rgba(0,0,0,0.2);
+  min-width:150px;
+}
+
+#menu a{
+  display:block;
+  cursor:pointer;
+  margin:8px 0;
+  padding:8px 10px;
+  color:black;
+  text-decoration:none;
+  transition:0.3s;
+  border-radius:3px;
+}
+
+#menu a:hover{
+  background:#f0f0f0;
+}
+
+.menu:hover #menu{
+  display:block;
+}
+
+/* SUBMENU */
+.sub-menu{
+  display:flex;
+  justify-content:center;
+  padding:10px;
+  background:#132215;
+  gap:20px;
+}
+
+.sub-menu a{
+  text-decoration:none;
+  color:white;
+  font-size:14px;
+  letter-spacing:1px;
+  transition:0.3s;
+}
+
+.sub-menu a:hover{
+  color:#2a8f60;
+}
+
+/* FILTROS */
+.filtros{
+  text-align:center;
+  margin:20px;
+}
+
+.filtros button{
+  margin:5px;
+  padding:8px 12px;
+  border:none;
+  background:black;
+  color:white;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.filtros button:hover{
+  opacity:0.7;
+}
+
+/* PRODUCTOS */
+#productos{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:25px;
+  padding:20px;
+}
+
+.product{
+  background:white;
+  padding:15px;
+  text-align:center;
+  transition:0.3s;
+  border-radius:5px;
+}
+
+.product:hover{
+  transform:scale(1.03);
+}
+
+.product-img-container {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 5px;
+  height: 250px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.product img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 5px;
+  transition: opacity 0.3s ease;
+  position: absolute;
+}
+
+.product img.front {
+  opacity: 1;
+}
+
+.product img.back {
+  opacity: 0;
+}
+
+.product:hover img.front {
+  opacity: 0;
+}
+
+.product:hover img.back {
+  opacity: 1;
+}
+
+.product h4 {
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+.precio {
+  font-size: 13px;
+  color: #555;
+  margin-top: 5px;
+}
+
+/* FOOTER */
+footer{
+  background:#132215;
+  color:white;
+  padding:50px 40px;
+}
+
+.footer-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:30px;
+}
+
+.footer-grid h3{
+  margin-bottom:15px;
+}
+
+.footer-bottom{
+  margin-top:30px;
+  text-align:center;
+  font-size:12px;
+  opacity:0.7;
+}
+
+/* MAPA */
+.mapa{
+  margin-top:15px;
+}
+
+.mapa iframe{
+  width:100%;
+  height:180px;
+  border:none;
+  border-radius:10px;
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  header{
+    padding:12px 20px;
+  }
+  
+  nav a{
+    font-size:12px;
+    margin-right:12px;
+  }
+  
+  #productos{
+    grid-template-columns:repeat(2,1fr);
+    gap:15px;
+    padding:15px;
+  }
+  
+  .footer-grid{
+    grid-template-columns:repeat(2,1fr);
+  }
+}
+
+@media(max-width:768px){
+  header{
+    flex-wrap:wrap;
+    padding:10px 15px;
+  }
+  
+  .left{
+    gap:10px;
+  }
+  
+  nav{
+    flex-wrap:wrap;
+    gap:5px;
+  }
+  
+  nav a{
+    font-size:11px;
+    margin-right:8px;
+  }
+  
+  .sub-menu{
+    padding:8px;
+    gap:10px;
+    flex-wrap:wrap;
+  }
+  
+  .sub-menu a{
+    font-size:12px;
+  }
+  
+  #productos{
+    grid-template-columns:1fr;
+    gap:12px;
+    padding:10px;
+  }
+  
+  .product-img-container{
+    height:200px;
+  }
+  
+  .footer-grid{
+    grid-template-columns:1fr;
+  }
+}
+
+@media(max-width:500px){
+  header{
+    padding:8px 10px;
+    gap:8px;
+  }
+  
+  .left{
+    gap:8px;
+  }
+  
+  nav{
+    gap:3px;
+  }
+  
+  nav a{
+    font-size:10px;
+    margin-right:5px;
+  }
+  
+  .menu button{
+    padding:6px;
+    font-size:16px;
+  }
+  
+  .sub-menu{
+    padding:5px;
+    gap:8px;
+  }
+  
+  .sub-menu a{
+    font-size:10px;
+  }
+  
+  #productos{
+    grid-template-columns:1fr;
+    gap:10px;
+    padding:8px;
+  }
+  
+  .product-img-container{
+    height:150px;
+  }
+  
+  .product h4{
+    font-size:11px;
+  }
+  
+  .precio{
+    font-size:11px;
+  }
+  
+  .filtros{
+    margin:10px;
+  }
+  
+  .filtros button{
+    padding:6px 10px;
+    font-size:11px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+  <div class="left">
+
+    <!-- MENÚ HAMBURGUESA -->
+    <div class="menu">
+      <button>☰</button>
+
+      <div id="menu">
+        <a href="index.html">Inicio</a>
+        <a href="hombre.html">Hombre</a>
+        <a href="mujer.html">Mujer</a>
+        <a href="accesiorio.html">Accesorios</a>
+        <a href="tiendas.html">Tiendas</a>
+      </div>
+    </div>
+
+    <!-- NAV PRINCIPAL -->
+    <nav>
+      <a href="hombre.html">HOMBRE</a>
+      <a href="mujer.html">MUJER</a>
+      <a href="accesiorio.html">ACCESORIOS</a>
+      <a href="tiendas.html">TIENDAS</a>
+      <a href="shop.html" class="sale">SALE</a>
+    </nav>
+
+  </div>
+
+  <!-- ICONOS -->
+  <div>
+    <a href="login.html" style="text-decoration:none; color:black;">👤</a>
+    <a href="buscar.html" style="text-decoration:none; color:black; margin-left:10px;">🔍</a>
+    <a href="carrito.html" style="text-decoration:none; color:black; margin-left:10px;">🛒</a>
+  </div>
+
+</header>
+
+<!-- SUBMENU -->
+<div class="sub-menu">
+  <a href="#">CAMISETAS</a>
+  <a href="#">JEANS</a>
+  <a href="#">BUZOS</a>
+  <a href="#">SHORTS</a>
+  <a href="#">TOPS</a>
+</div>
+
+<!-- FILTROS -->
+<div class="filtros">
+  <button onclick="filtrar('all')">Todos</button>
+  <button onclick="filtrar('basicos')">Básicos</button>
+  <button onclick="filtrar('denim')">Denim</button>
+</div>
+
+<!-- PRODUCTOS -->
+<section id="productos">
+
+  <div class="product basicos">
+    <div class="product-img-container">
+      <img src="img/camisa verde.jpg" class="front" alt="Camiseta verde">
+      <img src="img/camisa verde reverso.jpg" class="back" alt="Camiseta verde - posterior">
+    </div>
+    <h4>Camiseta Oversize "Dark Green Baroque"</h4>
+    <p class="precio">$89.000</p>
+    <button onclick="window.location.href='producto.html?id=1'" style="
+      width: 100%;
+      padding: 10px;
+      background: #2a8f60;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 10px;
+      font-weight: bold;
+      transition: 0.3s;
+    " onmouseover="this.style.background='#1f6845'" onmouseout="this.style.background='#2a8f60'">
+      Ver Detalles
+    </button>
+  </div>
+
+  <div class="product accesorios">
+    <div class="product-img-container">
+      <img src="img/pantalon 4.jpg" class="front" alt="Pantalón">
+      <img src="img/pantalon 4 reverso.jpg" class="back" alt="Pantalón - posterior">
+    </div>
+    <h4>Jeans "Destroyed"</h4>
+    <p class="precio">$120.000</p>
+    <button onclick="window.location.href='producto.html?id=2'" style="
+      width: 100%;
+      padding: 10px;
+      background: #2a8f60;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 10px;
+      font-weight: bold;
+      transition: 0.3s;
+    " onmouseover="this.style.background='#1f6845'" onmouseout="this.style.background='#2a8f60'">
+      Ver Detalles
+    </button>
+  </div>
+
+  <div class="product basicos">
+    <div class="product-img-container">
+      <img src="img/reeplazo.jpg" class="front" alt="Esqueleto negro">
+      <img src="img/reemplazo reverso.jpg" class="back" alt="Esqueleto negro - posterior">
+    </div>
+    <h4>Camiseta Manga Larga "Fallen Liberty"</h4>
+    <p class="precio">$65.000</p>
+    <button onclick="window.location.href='producto.html?id=7'" style="
+      width: 100%;
+      padding: 10px;
+      background: #2a8f60;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 10px;
+      font-weight: bold;
+      transition: 0.3s;
+    " onmouseover="this.style.background='#1f6845'" onmouseout="this.style.background='#2a8f60'">
+      Ver Detalles
+    </button>
+  </div>
+
+  <div class="product denim">
+    <div class="product-img-container">
+      <img src="img/pantalon 3.png" class="front" alt="Jean de cruces">
+      <img src="img/pantalon 3 reverso.png" class="back" alt="Jean de cruces - posterior">
+    </div>
+    <h4>Pantalón Cargo Denim "Heavy Wash"</h4>
+    <p class="precio">$150.000</p>
+    <button onclick="window.location.href='producto.html?id=8'" style="
+      width: 100%;
+      padding: 10px;
+      background: #2a8f60;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 10px;
+      font-weight: bold;
+      transition: 0.3s;
+    " onmouseover="this.style.background='#1f6845'" onmouseout="this.style.background='#2a8f60'">
+      Ver Detalles
+    </button>
+  </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+
+  <div class="footer-grid">
+
+    <div>
+      <h3>SOBRE LA MARCA</h3>
+      <p>Sobre nosotros</p>
+      <p>Cultura</p>
+      <p>Trabaja aquí</p>
+    </div>
+
+    <div>
+      <h3>AYUDA</h3>
+      <p>Cambios y devoluciones</p>
+      <p>Términos y condiciones</p>
+      <p>Envíos</p>
+    </div>
+
+    <div>
+      <h3>CONTACTO</h3>
+      <p>Barranquilla, Colombia</p>
+      <p>WhatsApp: 300 507 10 00</p>
+      <p>info@BlackNoise.net</p>
+
+      <!-- MAPA -->
+      <div class="mapa">
+        <iframe src="https://www.google.com/maps?q=Barranquilla,Colombia&output=embed"></iframe>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    Política de privacidad | Superintendencia
+  </div>
+
+</footer>
+
+<script src="productos.js"></script>
+</body>
+</html>
+
+<script>
+// MENÚ
+function toggleMenu(){
+  let menu = document.getElementById("menu");
+  menu.style.display = (menu.style.display === "block") ? "none" : "block";
+}
+
+function mostrar(seccion){
+  console.log("Ir a:", seccion);
+}
+
+// FILTRO
+function filtrar(categoria) {
+  let productos = document.querySelectorAll('.product');
+
+  productos.forEach(producto => {
+    if (categoria === 'all') {
+      producto.style.display = 'block';
+    } else {
+      producto.style.display = producto.classList.contains(categoria) ? 'block' : 'none';
+    }
+  });
+}
+</script>
+
+</body>
+</html>

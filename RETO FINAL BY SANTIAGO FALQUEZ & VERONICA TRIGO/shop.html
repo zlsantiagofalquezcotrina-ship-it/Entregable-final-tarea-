@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sale - BLACK NOISE®</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        
+        body {
+            background: #f5f5f5;
+        }
+        /* NAVBAR */
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 40px;
+            background: rgba(255, 255, 255, 0.95);
+            position: fixed;
+            width: 100%;
+            z-index: 10;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .menu {
+            position: relative;
+        }
+        
+        .menu button {
+            padding: 8px;
+            cursor: pointer;
+            border: none;
+            background: white;
+            font-size: 18px;
+        }
+        
+        #menu {
+            display: none;
+            position: absolute;
+            top: 40px;
+            background: white;
+            padding: 10px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            min-width: 150px;
+            z-index: 1001;
+        }
+        
+        #menu a {
+            display: block;
+            cursor: pointer;
+            margin: 8px 0;
+            padding: 8px 10px;
+            color: black;
+            text-decoration: none;
+            transition: 0.3s;
+            border-radius: 3px;
+        }
+        
+        #menu a:hover {
+            background: #f0f0f0;
+        }
+        
+        .menu:hover #menu {
+            display: block;
+        }
+        
+        .nav-links a {
+            margin-right: 15px;
+            font-size: 14px;
+            text-decoration: none;
+            color: black;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        
+        .nav-links a:hover {
+            opacity: 0.6;
+        }
+        
+        .sale {
+            color: #008000;
+        }
+        
+        .sale:hover {
+            color: #008000;
+        }
+        
+        .logo a {
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-decoration: none;
+            color: black;
+        }
+        
+        .icons a {
+            margin-left: 15px;
+            text-decoration: none;
+            font-size: 16px;
+            cursor: pointer;
+            color: black;
+            transition: 0.3s;
+        }
+        
+        .icons a:hover {
+            opacity: 0.6;
+        }
+        /* SUBMENU */
+        
+        .sub-menu {
+            display: flex;
+            justify-content: center;
+            padding: 10px;
+            background: #132215;
+            gap: 20px;
+        }
+        
+        .sub-menu a {
+            text-decoration: none;
+            color: white;
+            font-size: 14px;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+        
+        .sub-menu a:hover {
+            color: #2a8f60;
+        }
+        /* BANNER */
+        
+        .banner {
+            background: linear-gradient(135deg, #2a8f60 0%, #1f6845 100%);
+            color: white;
+            padding: 60px 40px;
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        .banner h1 {
+            font-size: 42px;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+        
+        .banner p {
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+        
+        .filters {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .filters button {
+            padding: 10px 20px;
+            border: 2px solid white;
+            background: transparent;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+            border-radius: 5px;
+        }
+        
+        .filters button:hover {
+            background: white;
+            color: #2a8f60;
+        }
+        /* PRODUCTOS */
+        
+        #productos {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+            padding: 40px;
+            margin-top: 20px;
+        }
+        
+        .product {
+            position: relative;
+            background: white;
+            padding: 15px;
+            text-align: center;
+            transition: 0.3s;
+            border-radius: 5px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .product:hover {
+            transform: scale(1.03);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .product-img-container {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            border-radius: 5px;
+            height: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .product img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 5px;
+            transition: opacity 0.3s ease;
+            position: absolute;
+        }
+        
+        .product img.front {
+            opacity: 1;
+        }
+        
+        .product img.back {
+            opacity: 0;
+        }
+        
+        .product:hover img.front {
+            opacity: 0;
+        }
+        
+        .product:hover img.back {
+            opacity: 1;
+        }
+        
+        .discount {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: black;
+            color: white;
+            padding: 5px 10px;
+            font-size: 12px;
+            border-radius: 3px;
+            z-index: 10;
+        }
+        
+        .product h4 {
+            margin-top: 10px;
+            font-size: 14px;
+            color: #333;
+        }
+        
+        .price {
+            margin-top: 10px;
+            font-size: 14px;
+        }
+        
+        .price .old {
+            text-decoration: line-through;
+            color: #999;
+            margin-right: 10px;
+        }
+        
+        .price .new {
+            color: #2a8f60;
+            font-weight: bold;
+            font-size: 16px;
+        }
+        
+        .product button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            background: #2a8f60;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        
+        .product button:hover {
+            background: #1f6845;
+        }
+        /* FOOTER */
+        
+        .footer {
+            background: #132215;
+            color: white;
+            padding: 50px 40px;
+            margin-top: 40px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+        
+        .footer h4 {
+            margin-bottom: 15px;
+        }
+        
+        .footer p {
+            margin-bottom: 8px;
+            font-size: 13px;
+            opacity: 0.9;
+        }
+        
+        .mapa {
+            grid-column: 1 / -1;
+            margin-top: 20px;
+        }
+        
+        .mapa iframe {
+            width: 100%;
+            height: 180px;
+            border: none;
+            border-radius: 10px;
+        }
+        
+        .footer-bottom {
+            grid-column: 1 / -1;
+            text-align: center;
+            font-size: 12px;
+            opacity: 0.7;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            padding-top: 20px;
+        }
+        /* RESPONSIVE */
+        
+        @media(max-width: 1024px) {
+            .navbar {
+                padding: 12px 20px;
+            }
+            .nav-links a {
+                font-size: 12px;
+                margin-right: 12px;
+            }
+            #productos {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 15px;
+                padding: 20px;
+            }
+            .footer {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media(max-width: 768px) {
+            .navbar {
+                flex-wrap: wrap;
+                padding: 10px 15px;
+            }
+            .nav-links a {
+                font-size: 11px;
+                margin-right: 8px;
+            }
+            .sub-menu {
+                gap: 12px;
+                padding: 8px 10px;
+                font-size: 10px;
+            }
+            .banner {
+                padding: 40px 20px;
+            }
+            .banner h1 {
+                font-size: 28px;
+            }
+            .banner p {
+                font-size: 14px;
+            }
+            .filters button {
+                padding: 8px 15px;
+                font-size: 12px;
+            }
+            #productos {
+                grid-template-columns: 1fr;
+                gap: 12px;
+                padding: 15px;
+            }
+            .product-img-container {
+                height: 200px;
+            }
+            .footer {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media(max-width: 500px) {
+            .navbar {
+                padding: 8px 10px;
+            }
+            .nav-links a {
+                font-size: 10px;
+                margin-right: 5px;
+            }
+            .logo a {
+                font-size: 12px;
+            }
+            .icons a {
+                font-size: 14px;
+                margin-left: 8px;
+            }
+            .sub-menu {
+                gap: 8px;
+                padding: 6px 8px;
+                font-size: 9px;
+                margin-top: 55px;
+            }
+            .banner {
+                padding: 30px 15px;
+                margin-top: 15px;
+            }
+            .banner h1 {
+                font-size: 20px;
+                margin-bottom: 8px;
+            }
+            .banner p {
+                font-size: 12px;
+                margin-bottom: 15px;
+            }
+            .filters {
+                gap: 10px;
+            }
+            .filters button {
+                padding: 6px 12px;
+                font-size: 11px;
+            }
+            #productos {
+                grid-template-columns: 1fr;
+                gap: 10px;
+                padding: 10px;
+            }
+            .product-img-container {
+                height: 150px;
+            }
+            .product h4 {
+                font-size: 11px;
+            }
+            .price .new {
+                font-size: 14px;
+            }
+            .product button {
+                padding: 8px;
+                font-size: 12px;
+            }
+            .footer {
+                grid-template-columns: 1fr;
+                padding: 30px 15px;
+            }
+            .footer h4 {
+                font-size: 14px;
+            }
+            .footer p {
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="left">
+            <div class="menu">
+                <button>☰</button>
+                <div id="menu">
+                    <a href="index.html">Inicio</a>
+                    <a href="hombre.html">Hombre</a>
+                    <a href="mujer.html">Mujer</a>
+                    <a href="accesiorio.html">Accesorios</a>
+                    <a href="tiendas.html">Tiendas</a>
+                </div>
+            </div>
+
+            <nav class="nav-links">
+                <a href="hombre.html">HOMBRE</a>
+                <a href="mujer.html">MUJER</a>
+                <a href="accesiorio.html">ACCESORIOS</a>
+                <a href="tiendas.html">TIENDAS</a>
+                <a href="shop.html" class="sale">SALE</a>
+            </nav>
+        </div>
+
+        <div class="logo">
+            <a href="index.html">BLACK NOISE®</a>
+        </div>
+
+        <div class="icons">
+            <a href="login.html">👤</a>
+            <a href="buscar.html">🔍</a>
+            <a href="carrito.html">🛒</a>
+        </div>
+    </header>
+
+    <!-- SUBMENU -->
+    <div class="sub-menu">
+        <a href="#">CAMISETAS</a>
+        <a href="#">JEANS</a>
+        <a href="#">BUZOS</a>
+        <a href="#">SHORTS</a>
+        <a href="#">TOPS</a>
+    </div>
+
+    <!-- BANNER -->
+    <section class="banner">
+        <h1>LIQUIDACIÓN EXCLUSIVA DE TEMPORADA</h1>
+        <p>Últimas unidades con hasta 50% de descuento. ¡No te lo pierdas!</p>
+
+        <div class="filters">
+            <button>Ver Todo (SALE)</button>
+            <button>-30% Dcto.</button>
+            <button>-50% Dcto.</button>
+        </div>
+    </section>
+
+    <!-- PRODUCTOS -->
+    <section id="productos">
+
+        <!-- PRODUCTO 1 -->
+        <div class="product sale">
+            <div class="discount">-30%</div>
+
+            <div class="product-img-container">
+                <img src="img/camisa verde.jpg" class="front" alt="Camiseta verde">
+                <img src="img/camisa verde reverso.jpg" class="back" alt="Camiseta verde - posterior">
+            </div>
+
+            <h4>Camiseta Oversize "Dark Green Baroque"</h4>
+
+            <div class="price">
+                <span class="old">$89.000</span>
+                <span class="new">$62.300</span>
+            </div>
+
+            <button onclick="window.location.href='producto.html?id=1'">Ver Detalles</button>
+        </div>
+
+        <!-- PRODUCTO 2 -->
+        <div class="product sale">
+            <div class="discount">-20%</div>
+
+            <div class="product-img-container">
+                <img src="img/pantalon 4.jpg" class="front" alt="Jeans Destroyed">
+                <img src="img/pantalon 4 reverso.jpg" class="back" alt="Jeans Destroyed - posterior">
+            </div>
+
+            <h4>Jeans "Destroyed"</h4>
+
+            <div class="price">
+                <span class="old">$120.000</span>
+                <span class="new">$96.000</span>
+            </div>
+
+            <button onclick="window.location.href='producto.html?id=2'">Ver Detalles</button>
+        </div>
+
+        <!-- PRODUCTO 3 -->
+        <div class="product sale">
+            <div class="discount">-40%</div>
+
+            <div class="product-img-container">
+                <img src="img/collar main.webp" class="front" alt="Collar Gótico">
+                <img src="img/collar.webp" class="back" alt="Collar Gótico - posterior">
+            </div>
+
+            <h4>Un Collar Gótico Emo Punk Grunge Y2k Cross</h4>
+
+            <div class="price">
+                <span class="old">$89.000</span>
+                <span class="new">$53.400</span>
+            </div>
+
+            <button onclick="window.location.href='producto.html?id=3'">Ver Detalles</button>
+        </div>
+
+        <!-- PRODUCTO 4 -->
+        <div class="product sale">
+            <div class="discount">-25%</div>
+
+            <div class="product-img-container">
+                <img src="img/reeplazo.jpg" class="front" alt="Buzo Grunge">
+                <img src="img/reemplazo reverso.jpg" class="back" alt="Buzo Grunge - posterior">
+            </div>
+
+            <h4>Buzo Oversize Grunge</h4>
+
+            <div class="price">
+                <span class="old">$75.000</span>
+                <span class="new">$56.250</span>
+            </div>
+
+            <button onclick="window.location.href='producto.html?id=4'">Ver Detalles</button>
+
+        </div>
+        <!-- PRODUCTO 5 -->
+        <div class="product sale">
+            <div class="discount">-25%</div>
+
+            <div class="product-img-container">
+                <img src="img/cinturon 2.webp" class="front" alt="Cinturón">
+                <img src="img/cinturon 3.webp" class="back" alt="Cinturón - posterior">
+            </div>
+
+            <h4>Cinturón De Mujer Vaquera Vaquera Punk Grung</h4>
+
+            <div class="price">
+                <span class="old">$75.000</span>
+                <span class="new">$56.250</span>
+            </div>
+
+            <button onclick="window.location.href='producto.html?id=6'">Ver Detalles</button>
+
+        </div>
+        <!-- PRODUCTO 6 -->
+        <div class="product sale">
+            <div class="discount">-25%</div>
+
+            <div class="product-img-container">
+                <img src="img/picos 2.avif" class="front" alt="Set de Pulseras">
+                <img src="img/picos.webp" class="back" alt="Set de Pulseras - posterior">
+            </div>
+
+            <h4>Set pulseras estilo gotico con pincos</h4>
+
+            <div class="price">
+                <span class="old">$75.000</span>
+                <span class="new">$56.250</span>
+            </div>
+
+            <button onclick="window.location.href='producto.html?id=11'">Ver Detalles</button>
+
+        </div>
+    </section>
+
+    </footer>
+
+</body>
+
+</html>
+</button>
+</div>
+</div>
+</div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+    <div>
+        <h4>SOBRE LA MARCA</h4>
+        <p>Sobre nosotros</p>
+        <p>Cultura</p>
+        <p>Trabaja aquí</p>
+    </div>
+
+    <div>
+        <h4>AYUDA</h4>
+        <p>Cambios y devoluciones</p>
+        <p>Términos y condiciones</p>
+        <p>Envíos</p>
+    </div>
+
+    <div>
+        <h4>CONTACTO</h4>
+        <p>Barranquilla, Colombia</p>
+        <p>WhatsApp: 300 507 10 00</p>
+        <p>info@BlackNoise.net</p>
+    </div>
+    <br>
+    <!-- MAPA -->
+    <div class="mapa">
+        <iframe src="https://www.google.com/maps?q=Barranquilla,Colombia&output=embed"></iframe>
+    </div>
+    </div>
+
+    </div>
+
+    <div class="footer-bottom">
+    </div>
+</footer>
+
+<script src="productos.js"></script>
+</body>
+
+</html>

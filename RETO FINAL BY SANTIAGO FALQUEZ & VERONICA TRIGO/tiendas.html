@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tiendas - BLACK NOISE®</title>
+
+<style>
+body{
+  margin:0;
+  font-family: Arial, sans-serif;
+  background:#f5f5f5;
+}
+
+/* HEADER */
+header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:15px 30px;
+  background:white;
+  position:sticky;
+  top:0;
+  z-index:1000;
+  border-bottom:1px solid #ddd;
+}
+
+.left{
+  display:flex;
+  align-items:center;
+  gap:20px;
+}
+
+nav a{
+  margin-right:15px;
+  text-decoration:none;
+  color:black;
+  font-size:14px;
+}
+
+.sale{
+  color:green;
+}
+
+/* MENU */
+.menu{
+  position:relative;
+}
+
+.menu button{
+  padding:8px;
+  cursor:pointer;
+  border:none;
+  background:white;
+  font-size:18px;
+}
+
+#menu{
+  display:none;
+  position:absolute;
+  top:40px;
+  background:white;
+  padding:10px;
+  box-shadow:0 2px 5px rgba(0,0,0,0.2);
+  min-width:150px;
+}
+
+#menu a{
+  display:block;
+  cursor:pointer;
+  margin:8px 0;
+  padding:8px 10px;
+  color:black;
+  text-decoration:none;
+  transition:0.3s;
+  border-radius:3px;
+}
+
+#menu a:hover{
+  background:#f0f0f0;
+}
+
+.menu:hover #menu{
+  display:block;
+}
+
+/* SUBMENU */
+.sub-menu{
+  display:flex;
+  justify-content:center;
+  padding:10px;
+  background:#132215;
+  gap:20px;
+}
+
+.sub-menu a{
+  text-decoration:none;
+  color:white;
+  font-size:14px;
+  letter-spacing:1px;
+  transition:0.3s;
+}
+
+.sub-menu a:hover{
+  color:#2a8f60;
+}
+
+/* TIENDAS */
+.tienda-card {
+  background: white;
+  padding: 30px;
+  text-align: center;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition: 0.3s;
+  margin-bottom: 30px;
+  border-left: 5px solid #2a8f60;
+}
+
+.tienda-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 12px rgba(0, 0, 0, 0.2);
+  border-left-color: #132215;
+}
+
+.tienda-icono {
+  font-size: 60px;
+  margin-bottom: 20px;
+}
+
+.tienda-card h3 {
+  font-size: 24px;
+  margin-bottom: 10px;
+  color: #132215;
+  border-bottom: 3px solid #2a8f60;
+  padding-bottom: 10px;
+}
+
+.tienda-card p {
+  font-size: 15px;
+  color: #666;
+  line-height: 1.6;
+  margin: 8px 0;
+}
+
+.tienda-info {
+  margin-top: 20px;
+  border-top: 2px solid #e0e0e0;
+  padding-top: 20px;
+}
+
+.tienda-info p {
+  font-weight: bold;
+  color: #2a8f60;
+}
+
+.tienda-horario {
+  background: #f9f9f9;
+  padding: 15px;
+  border-radius: 5px;
+  margin-top: 15px;
+  text-align: left;
+}
+
+.tienda-horario h4 {
+  margin-bottom: 10px;
+  color: #132215;
+  font-weight: bold;
+}
+
+.tiendas-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  padding: 40px 20px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+@media (max-width: 1024px) {
+  header{
+    padding:12px 20px;
+  }
+  
+  nav a{
+    font-size:12px;
+    margin-right:12px;
+  }
+  
+  .tiendas-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap:20px;
+    padding:30px 15px;
+  }
+  
+  .footer-grid{
+    grid-template-columns:repeat(2,1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  header{
+    flex-wrap:wrap;
+    padding:10px 15px;
+  }
+  
+  .left{
+    gap:10px;
+  }
+  
+  nav{
+    flex-wrap:wrap;
+    gap:5px;
+  }
+  
+  nav a{
+    font-size:11px;
+    margin-right:8px;
+  }
+  
+  .sub-menu{
+    padding:8px;
+    gap:10px;
+    flex-wrap:wrap;
+  }
+  
+  .sub-menu a{
+    font-size:12px;
+  }
+  
+  .tiendas-grid {
+    grid-template-columns: 1fr;
+    gap:15px;
+    padding:20px 10px;
+  }
+  
+  .tienda-card{
+    padding:20px;
+  }
+  
+  .footer-grid{
+    grid-template-columns:1fr;
+  }
+}
+
+@media (max-width: 500px) {
+  header{
+    padding:8px 10px;
+    gap:8px;
+  }
+  
+  .left{
+    gap:8px;
+  }
+  
+  nav{
+    gap:3px;
+  }
+  
+  nav a{
+    font-size:10px;
+    margin-right:5px;
+  }
+  
+  .menu button{
+    padding:6px;
+    font-size:16px;
+  }
+  
+  .sub-menu{
+    padding:5px;
+    gap:8px;
+    flex-wrap:wrap;
+  }
+  
+  .sub-menu a{
+    font-size:9px;
+  }
+  
+  .tiendas-grid {
+    grid-template-columns: 1fr;
+    gap:12px;
+    padding:15px 8px;
+  }
+  
+  .tienda-card{
+    padding:15px;
+  }
+  
+  .tienda-card h3{
+    font-size:18px;
+  }
+  
+  .tienda-card p{
+    font-size:13px;
+  }
+  
+  .tienda-horario{
+    padding:10px;
+  }
+  
+  .tienda-horario h4{
+    font-size:13px;
+  }
+  
+  .tienda-horario p{
+    font-size:12px;
+  }
+  
+  .footer{
+    padding:20px 10px;
+  }
+  
+  .footer-grid{
+    grid-template-columns:1fr;
+    gap:15px;
+  }
+  
+  .footer h3{
+    font-size:14px;
+  }
+  
+  .footer p{
+    font-size:12px;
+  }
+}
+
+.contacto-directo {
+  background: #2a8f60;
+  color: white;
+  padding: 20px;
+  border-radius: 5px;
+  margin-top: 20px;
+  text-align: center;
+}
+
+.contacto-directo a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.contacto-directo a:hover {
+  opacity: 0.8;
+}
+
+/* FOOTER */
+footer{
+  background:#132215;
+  color:white;
+  padding:50px 40px;
+}
+
+.footer-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:30px;
+}
+
+.footer-grid h3{
+  margin-bottom:15px;
+}
+
+.footer-bottom{
+  margin-top:30px;
+  text-align:center;
+  font-size:12px;
+  opacity:0.7;
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  header{
+    flex-wrap:wrap;
+  }
+}
+
+@media(max-width:500px){
+  header{
+    padding:10px 15px;
+  }
+  
+  nav a{
+    font-size:12px;
+    margin-right:10px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+  <div class="left">
+
+    <!-- MENÚ HAMBURGUESA -->
+    <div class="menu">
+      <button>☰</button>
+
+      <div id="menu">
+        <a href="index.html">Inicio</a>
+        <a href="hombre.html">Hombre</a>
+        <a href="mujer.html">Mujer</a>
+        <a href="accesiorio.html">Accesorios</a>
+        <a href="tiendas.html">Tiendas</a>
+      </div>
+    </div>
+
+    <!-- NAV PRINCIPAL -->
+    <nav>
+      <a href="hombre.html">HOMBRE</a>
+      <a href="mujer.html">MUJER</a>
+      <a href="accesiorio.html">ACCESORIOS</a>
+      <a href="tiendas.html">TIENDAS</a>
+      <a href="shop.html" class="sale">SALE</a>
+    </nav>
+
+  </div>
+
+  <!-- ICONOS -->
+  <div>
+    <a href="login.html" style="text-decoration:none; color:black;">👤</a>
+    <a href="buscar.html" style="text-decoration:none; color:black; margin-left:10px;">🔍</a>
+    <a href="carrito.html" style="text-decoration:none; color:black; margin-left:10px;">🛒</a>
+  </div>
+
+</header>
+
+<!-- SUBMENU -->
+<div class="sub-menu">
+  <a href="#">TIENDAS</a>
+  <a href="#">UBICACIONES</a>
+  <a href="#">HORARIOS</a>
+  <a href="#">CONTACTO</a>
+  <a href="#">ENVÍOS</a>
+</div>
+
+<!-- TIENDAS -->
+<section id="tiendas">
+  <div class="tiendas-grid">
+
+    <!-- TIENDA 1 -->
+    <div class="tienda-card">
+      <div class="tienda-icono">🏪</div>
+      <h3>BLACK NOISE - Centro Histórico</h3>
+      <p>Nuestra tienda principal en el corazón de Barranquilla</p>
+      
+      <div class="tienda-info">
+        <p>📍 Carrera 52 No. 42-148, Centro</p>
+        <p>📞 (5) 368-0547</p>
+        <p>📱 WhatsApp: 300 507 1000</p>
+      </div>
+
+      <div class="tienda-horario">
+        <h4>Horario de Atención:</h4>
+        <p>Lunes - Viernes: 9:00 AM - 7:00 PM</p>
+        <p>Sábado: 10:00 AM - 6:00 PM</p>
+        <p>Domingo: 12:00 PM - 5:00 PM</p>
+      </div>
+
+      <div class="contacto-directo">
+        <p>🎧 Asesoramiento personalizado disponible</p>
+      </div>
+    </div>
+
+    <!-- TIENDA 2 -->
+    <div class="tienda-card">
+      <div class="tienda-icono">🛍️</div>
+      <h3>BLACK NOISE - Buenavista</h3>
+      <p>Nuestra sucursal en la zona exclusiva de Buenavista</p>
+      
+      <div class="tienda-info">
+        <p>📍 Calle 84 No. 53-92, Buenavista</p>
+        <p>📞 (5) 358-2910</p>
+        <p>📱 WhatsApp: 301 258 3400</p>
+      </div>
+
+      <div class="tienda-horario">
+        <h4>Horario de Atención:</h4>
+        <p>Lunes - Viernes: 10:00 AM - 8:00 PM</p>
+        <p>Sábado: 10:00 AM - 7:00 PM</p>
+        <p>Domingo: 11:00 AM - 6:00 PM</p>
+      </div>
+
+      <div class="contacto-directo">
+        <p>💳 Todas las tarjetas de crédito aceptadas</p>
+      </div>
+    </div>
+
+    <!-- TIENDA 3 -->
+    <div class="tienda-card">
+      <div class="tienda-icono">👗</div>
+      <h3>BLACK NOISE - San Alonso</h3>
+      <p>Tu tienda de moda contemporánea en San Alonso</p>
+      
+      <div class="tienda-info">
+        <p>📍 Transversal 54 No. 65-78, San Alonso</p>
+        <p>📞 (5) 345-6789</p>
+        <p>📱 WhatsApp: 302 564 7890</p>
+      </div>
+
+      <div class="tienda-horario">
+        <h4>Horario de Atención:</h4>
+        <p>Lunes - Viernes: 9:00 AM - 6:30 PM</p>
+        <p>Sábado: 9:00 AM - 5:30 PM</p>
+        <p>Domingo: 1:00 PM - 5:00 PM</p>
+      </div>
+
+      <div class="contacto-directo">
+        <p>🎁 Promociones exclusivas en tienda</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- DESTACADO -->
+<section style="background: linear-gradient(135deg, #132215 0%, #1a3a25 100%); padding: 50px 40px; text-align: center; margin-top: 40px;">
+  <h2 style="font-size: 28px; margin-bottom: 20px; color: white;">¿No puedes visitarnos?</h2>
+  <p style="font-size: 16px; color: #ccc; margin-bottom: 20px;">Compra online y recibe tu pedido en casa o retíralo en cualquiera de nuestras tiendas.</p>
+  <a href="index.html" style="
+    display: inline-block;
+    padding: 12px 30px;
+    background: #2a8f60;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: 0.3s;
+  " onmouseover="this.style.background='#1f6845'; this.style.boxShadow='0 0 15px rgba(42, 143, 96, 0.5)'" onmouseout="this.style.background='#2a8f60'; this.style.boxShadow='none'">
+    Comprar Ahora
+  </a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    
+    <div>
+      <h3>SOBRE LA MARCA</h3>
+      <p>Sobre nosotros</p>
+      <p>Cultura</p>
+      <p>Trabaja aquí</p>
+    </div>
+
+    <div>
+      <h3>AYUDA</h3>
+      <p>Cambios y devoluciones</p>
+      <p>Términos y condiciones</p>
+      <p>Envíos</p>
+    </div>
+
+    <div>
+      <h3>CONTACTO</h3>
+      <p>Barranquilla, Colombia</p>
+      <p>WhatsApp: 300 507 10 00</p>
+      <p>info@BlackNoise.net</p>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    Política de privacidad | Superintendencia
+  </div>
+</footer>
+
+<script>
+function toggleMenu() {
+  const menu = document.getElementById('menu');
+  menu.style.display = menu.style.display === 'none' ? 'block' : 'none';
+}
+
+function mostrar(seccion) {
+  console.log('Navegando a:', seccion);
+  // Aquí puedes agregar funcionalidad adicional si lo necesitas
+}
+</script>
+
+</body>
+</html>
